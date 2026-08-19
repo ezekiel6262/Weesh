@@ -1,0 +1,24 @@
+{
+  "network": "hardhat",
+  "chainId": 31337,
+  "deployedAt": "2026-08-19T23:54:41.060Z",
+  "exchangeOS": {
+    "simulated": true,
+    "note": "Exchange OS published no contract addresses or integration spec as of 2026-08-19. See docs-content/exchange-os-status.md."
+  },
+  "contracts": {
+    "collateral": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "venue": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "attestor": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "factory": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9"
+  },
+  "venueId": "0x83b01b648fac13bb9cc99c79523821ba8fd0b94e45aa308fd0360aac061e68e1",
+  "roles": {
+    "deployer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "structurer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "resolver": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "reviewer": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "liquidity": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "treasury": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266"
+  }
+}

@@ -1,0 +1,26 @@
+node_modules/
+.next/
+out/
+dist/
+build/
+coverage/
+
+# secrets
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# hardhat
+contracts/cache/
+contracts/artifacts/
+contracts/typechain-types/
+
+# os / editor
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vercel
+.turbo
+*.tsbuildinfo

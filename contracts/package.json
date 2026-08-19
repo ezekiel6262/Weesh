@@ -1,0 +1,23 @@
+{
+  "name": "@weesh/contracts",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Weesh outcome-market contracts for X Layer (Exchange OS venue layer simulated pending external deployment window)",
+  "scripts": {
+    "build": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:local": "hardhat run script/deploy.ts",
+    "deploy:testnet": "hardhat run script/deploy.ts --network xlayerTestnet",
+    "deploy:mainnet": "hardhat run script/deploy.ts --network xlayer",
+    "seed:testnet": "hardhat run script/seedDemoMarket.ts --network xlayerTestnet"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.26.0",
+    "typescript": "^5.6.3"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.1.0"
+  }
+}
