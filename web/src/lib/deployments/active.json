@@ -1,0 +1,18 @@
+{
+  "deployed": false,
+  "network": "none",
+  "chainId": 0,
+  "note": "No deployment yet. Run: cd contracts && npm run deploy:testnet",
+  "exchangeOS": {
+    "simulated": true,
+    "note": "See docs-content/exchange-os-status.md"
+  },
+  "contracts": {
+    "collateral": "",
+    "venue": "",
+    "attestor": "",
+    "factory": ""
+  },
+  "venueId": "",
+  "roles": {}
+}

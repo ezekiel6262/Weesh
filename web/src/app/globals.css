@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
+/*
+ * Weesh design tokens, ported from the design handoff.
+ *
+ * This direction is light-mode only and deliberately has no dark variant — the paper
+ * palette is the identity. Colours are declared once here rather than inline so the
+ * handoff's inline styles become a real token system.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #f7f4ee;
+  --surface: #fffdf9;
+  --ink: #241f1a;
+  --ink-muted: #59524a;
+  --ink-faint: #8a8177;
+  --accent: #7a3b2e;
+  --accent-soft: #f1e2d8;
+  --divider: #e5ddd1;
+  --yes: #3f7a5c;
+  --no: #a4463a;
+
+  --shadow-card: 0 4px 20px rgba(36, 31, 26, 0.06);
+  --shadow-modal: 0 20px 60px rgba(36, 31, 26, 0.25);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-divider: var(--divider);
+  --color-yes: var(--yes);
+  --color-no: var(--no);
+
+  --font-sans: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --radius-card: 14px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  text-wrap: pretty;
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover {
+  opacity: 0.75;
+}
+
+/* Odds bars grow in on mount — the one piece of motion that carries meaning,
+   showing the market's shape resolving into place rather than just appearing. */
+@keyframes weesh-growbar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.weesh-bar-fill {
+  transform-origin: left;
+  animation: weesh-growbar 0.6s ease-out both;
+}
+
+/* A market that has settled pulses once on mount, to mark the state change. */
+@keyframes weesh-settle {
+  0% {
+    box-shadow: var(--shadow-card);
+  }
+  50% {
+    box-shadow: 0 4px 26px rgba(122, 59, 46, 0.28);
+  }
+  100% {
+    box-shadow: var(--shadow-card);
+  }
+}
+
+.weesh-settled {
+  animation: weesh-settle 0.5s ease-out 1;
+}
+
+/* The "coming soon" / roadmap treatment. Reads as part of the same serious platform
+   rather than as a broken empty state. */
+.weesh-hatch {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--surface) 0 10px,
+    #f1ebe1 10px 20px
+  );
+  border: 1px solid var(--divider);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .weesh-bar-fill,
+  .weesh-settled {
+    animation: none;
+  }
 }

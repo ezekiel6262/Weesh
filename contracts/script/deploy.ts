@@ -129,6 +129,12 @@ async function main() {
   const webDir = path.join(__dirname, "..", "..", "web", "src", "lib", "deployments");
   fs.mkdirSync(webDir, { recursive: true });
   fs.writeFileSync(path.join(webDir, `${net}.json`), JSON.stringify(book, null, 2));
+  // `active.json` is a fixed filename the app imports statically. A variable import path
+  // would not survive bundling, and a missing file would break the build outright.
+  fs.writeFileSync(
+    path.join(webDir, "active.json"),
+    JSON.stringify({ deployed: true, ...book }, null, 2),
+  );
 
   console.log(`\naddress book → contracts/deployments/${net}.json`);
   console.log(`             → web/src/lib/deployments/${net}.json\n`);

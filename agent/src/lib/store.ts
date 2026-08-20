@@ -42,11 +42,30 @@ function logPath(service: ActivityEntry["service"]) {
   return path.join(DATA_DIR, "activity", `${service}.jsonl`);
 }
 
+/**
+ * Mirrors the merged log into the web package.
+ *
+ * The rationale an agent writes is not on-chain — only its spec hash is — so the activity
+ * feed has to read the prose from somewhere. Writing it into `web/` means it ships with the
+ * deployed site rather than depending on this machine's filesystem.
+ */
+function mirrorToWeb(): void {
+  const target = path.join(here, "..", "..", "..", "web", "src", "lib", "activity.json");
+  try {
+    if (!fs.existsSync(path.dirname(target))) return;
+    fs.writeFileSync(target, JSON.stringify(readActivity(), null, 2), "utf8");
+  } catch {
+    // The web package may not exist in every checkout, and a failed mirror must never take
+    // down an agent run that has already written its own durable log.
+  }
+}
+
 /** Appends one line. Never rewrites history — a refusal stays on the record. */
 export function appendActivity(entry: ActivityEntry): void {
   const file = logPath(entry.service);
   ensureDir(path.dirname(file));
   fs.appendFileSync(file, JSON.stringify(entry) + "\n", "utf8");
+  mirrorToWeb();
 }
 
 /** Reads every service log, newest first. Used by the web activity feed. */

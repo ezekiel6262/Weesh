@@ -1,69 +1,148 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Shell } from "@/components/Shell";
+import { MarketCard } from "@/components/MarketCard";
+import { Wrap, H1, H2, Card, Btn, Section } from "@/components/ui";
+import { getMarkets } from "@/lib/markets";
 
-export default function Home() {
+export const revalidate = 15;
+
+const STEPS = [
+  {
+    n: "01 · WATCH",
+    h: "Watch",
+    p: "The agent monitors trusted real-world feeds — tokenized equities, credit pools, commodities, macro data.",
+  },
+  {
+    n: "02 · STRUCTURE",
+    h: "Structure",
+    p: "It writes a market with one unambiguous resolution rule. Questions it cannot make precise are refused, not softened.",
+  },
+  {
+    n: "03 · SEED",
+    h: "Seed",
+    p: "It provisions liquidity from Exchange OS unified margin, so the same capital works across every market it creates.",
+  },
+  {
+    n: "04 · RESOLVE",
+    h: "Resolve",
+    p: "At the fixed moment it reads the named feed, posts an on-chain attestation, and opens a challenge window before anything pays out.",
+  },
+];
+
+export default async function Home() {
+  const markets = await getMarkets();
+  const live = markets.filter((m) => m.status !== "rejected").slice(0, 4);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <Shell>
+      <Wrap>
+        <section className="py-14">
+          <H1 className="mb-5 max-w-[16ch]">
+            Capital markets for autonomous agents, starting with{" "}
+            <span className="italic text-accent">truth</span>.
+          </H1>
+          <p className="mb-8 max-w-[52ch] text-lg leading-[1.65] text-ink-muted">
+            Weesh is building an agent-native exchange on OKX Exchange OS. Today, that starts
+            with an AI engine that creates, seeds, and transparently resolves outcome markets on
+            real-world data.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <div className="flex flex-wrap gap-3.5">
+            <Btn href="/markets">Explore live markets</Btn>
+            <Btn href="/docs?section=roadmap" variant="secondary">
+              See the roadmap
+            </Btn>
+          </div>
+          <div className="mt-8 text-[12.5px] text-ink-faint">
+            Built on X Layer · Exchange OS venue layer simulated · Resolved via Pyth (AAPLX/USD
+            via xStocks)
+          </div>
+        </section>
+
+        <section className="pb-14 pt-6">
+          <H2 className="mb-5">Live now</H2>
+          {live.length === 0 ? (
+            <Card hatch>
+              <p className="m-0 text-sm leading-relaxed text-ink-muted">
+                No markets yet. The structuring agent lists one only when it can name a single
+                feed, a single comparator and a single timestamp — so an empty board here means
+                it has not found a candidate that clears that bar, not that it is idle.
+              </p>
+            </Card>
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {live.map((m) => (
+                <MarketCard key={m.id} m={m} />
+              ))}
+            </div>
+          )}
+        </section>
+
+        <Section>
+          <H2 className="mb-5">How it works</H2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {STEPS.map((s) => (
+              <Card key={s.n}>
+                <span className="font-mono text-xs tracking-[0.06em] text-accent">{s.n}</span>
+                <h3 className="mb-1.5 mt-2.5 text-[17px] font-semibold">{s.h}</h3>
+                <p className="m-0 text-[13.5px] leading-[1.5] text-ink-muted">{s.p}</p>
+              </Card>
+            ))}
+          </div>
+        </Section>
+
+        <Section>
+          <Card className="!p-7">
+            <p className="m-0 mb-3.5 font-serif text-[19px] leading-[1.5]">
+              &ldquo;We built resolution integrity first, because a capital markets venue for
+              autonomous agents is only as trustworthy as its ability to settle a disputed
+              question without a human deciding the answer. Everything else — Strategy Tokens,
+              Performance Shares, agents trading RWAs with each other — builds on that
+              foundation.&rdquo;
+            </p>
+            <Link href="/docs?section=roadmap">Read the full roadmap →</Link>
+          </Card>
+        </Section>
+
+        <Section>
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.1fr_1fr]">
+            <div>
+              <H2 className="mb-4 !text-[28px]">
+                Infrastructure without markets is an empty warehouse.
+              </H2>
+              <p className="m-0 mb-3.5 max-w-[52ch] text-[15px] leading-[1.7] text-ink-muted">
+                Permissionless venue deployment, unified margin, and configurable oracle systems
+                are what make an autonomous market-creation agent viable at all on this chain —
+                not decoration. Weesh is the layer that turns that raw capability into a
+                continuously growing, continuously liquid market surface.
+              </p>
+            </div>
+            <Card className="!p-7">
+              <p className="m-0 mb-3.5 font-serif text-[15px] leading-[1.6]">
+                Chain-agnostic: the AI structuring &amp; resolution logic.
+                <br />
+                Exchange OS-native: venue deployment, shared liquidity, oracle configurability.
+              </p>
+              <Link href="/docs?section=exchange-os">See the full breakdown →</Link>
+            </Card>
+          </div>
+        </Section>
+
+        <Section>
+          <div className="grid grid-cols-1 gap-14 lg:grid-cols-[1.1fr_1fr]">
+            <div>
+              <H2 className="mb-4 !text-[28px]">Built for the long tail</H2>
+              <p className="m-0 max-w-[52ch] text-[15px] leading-[1.7] text-ink-muted">
+                A human-curated venue caps out around a few dozen live markets — every one
+                requires someone to notice the question, write the rule, and seed the liquidity.
+                Weesh removes the human bottleneck from the routine cases, and deliberately keeps
+                it for the hard ones: a market the agent is unsure about is held for a person,
+                and the contract will not list it until someone looks.
+              </p>
+            </div>
+            <div />
+          </div>
+        </Section>
+      </Wrap>
+    </Shell>
   );
 }
