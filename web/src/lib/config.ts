@@ -39,8 +39,18 @@ export const addressBook = active as AddressBook;
 export const isDeployed =
   addressBook.deployed && Boolean(addressBook.contracts.factory);
 
+/** Local Hardhat node, so a local deployment is readable without editing config. */
+export const hardhatLocal = defineChain({
+  id: 31337,
+  name: "Hardhat",
+  nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+  rpcUrls: { default: { http: ["http://127.0.0.1:8545"] } },
+  testnet: true,
+});
+
 export function chainForId(id: number) {
   if (id === 196) return xlayer;
+  if (id === 31337) return hardhatLocal;
   return xlayerTestnet;
 }
 

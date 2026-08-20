@@ -6,10 +6,10 @@
   "scripts": {
     "build": "hardhat compile",
     "test": "hardhat test",
-    "deploy:local": "hardhat run script/deploy.ts",
+    "deploy:local": "hardhat run script/deploy.ts --network localhost",
     "deploy:testnet": "hardhat run script/deploy.ts --network xlayerTestnet",
     "deploy:mainnet": "hardhat run script/deploy.ts --network xlayer",
-    "seed:testnet": "hardhat run script/seedDemoMarket.ts --network xlayerTestnet"
+    "abis": "hardhat run script/exportAbis.ts"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",

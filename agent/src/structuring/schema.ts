@@ -85,8 +85,14 @@ export interface ValidationResult {
   autoListable: boolean;
 }
 
-/** Minimum horizon between listing and resolution. Too short and nobody can trade it. */
-const MIN_HORIZON_SECONDS = 30 * 60;
+/**
+ * Minimum horizon between listing and resolution. Too short and nobody can trade it.
+ *
+ * Overridable only so an end-to-end test can exercise the resolution path without waiting
+ * out a real half hour. Production runs leave it alone — a market nobody had time to trade
+ * is not a market.
+ */
+const MIN_HORIZON_SECONDS = Number(process.env.WEESH_MIN_HORIZON_SECONDS ?? 30 * 60);
 /** Maximum horizon. Beyond this the threshold rationale goes stale. */
 const MAX_HORIZON_SECONDS = 60 * 24 * 3600;
 /** Confidence band above which publishers disagree enough to warrant a human. */

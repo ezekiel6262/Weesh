@@ -11,7 +11,8 @@
     "resolve": "tsx src/resolution/run.ts",
     "liquidity": "tsx src/liquidity/run.ts",
     "feed": "tsx src/feeds/pyth.ts",
-    "test": "tsx src/structuring/validate.test.ts"
+    "test": "tsx src/structuring/validate.test.ts",
+    "structure:fixture": "tsx src/structuring/runFixture.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.120.0",

@@ -99,22 +99,81 @@ weesh/
 
 ## Running it
 
+Tests first — they are the argument, not decoration:
+
 ```bash
 cd contracts && npm install && npx hardhat test
 ```
 
-Deploy to X Layer testnet (chain 195):
+```bash
+cd agent && npm install && npm test
+```
+
+### The full loop, locally
+
+Terminal 1:
+
+```bash
+cd contracts && npx hardhat node
+```
+
+Terminal 2 — deploy with four distinct role keys, then run the three services:
+
+```bash
+cd contracts && npm run deploy:local
+```
+
+```bash
+cd agent && npm run structure:fixture -- --minutes 45
+```
+
+```bash
+cd agent && npm run liquidity
+```
+
+```bash
+cd agent && npm run resolve
+```
+
+`structure:fixture` is **not** the agent — it lists a market from a deterministic spec so
+the on-chain path can be exercised without an Anthropic API key. It runs the real feed
+read, the real validator, and the same `listMarket` code the agent uses; the spec document
+it writes records `model: "fixture"` so a fixture market can never be mistaken for an
+agent-created one. Two flags exercise the interesting paths:
+
+```bash
+npm run structure:fixture -- --review
+```
+
+```bash
+npm run structure:fixture -- --refuse
+```
+
+The first is held for human review and cannot be deployed until a reviewer key approves
+it. The second is refused outright and never reaches the chain.
+
+For the real agent, set `ANTHROPIC_API_KEY` and run `npm run structure`.
+
+### Deploying
 
 ```bash
 cp .env.example .env && cd contracts && npm run deploy:testnet
 ```
 
-`deploy.ts` writes an address book to `contracts/deployments/<network>.json` and mirrors
-it into the web app, so the frontend and agent services read one source of truth.
+`deploy.ts` writes an address book to `contracts/deployments/<network>.json` and mirrors it
+into the web app as `active.json`, so the frontend and agent services read one source of
+truth. The web app reads that file to decide whether to show live chain data or clearly
+badged preview rows.
 
 Set `STRUCTURER_ADDRESS`, `RESOLVER_ADDRESS`, `REVIEWER_ADDRESS` and `LIQUIDITY_ADDRESS`
 to four distinct keys. The firewall is structural in the contracts, but it only holds
 operationally if these are different signers — the deploy script warns when they collapse.
+
+### The web app
+
+```bash
+cd web && npm install && npm run dev
+```
 
 ## License
 
