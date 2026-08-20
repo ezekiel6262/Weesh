@@ -1,0 +1,27 @@
+{
+  "name": "@weesh/agent",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Weesh agent runtime. Structuring, resolution, and liquidity run as separate services with no shared internal state.",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "structure": "tsx src/structuring/run.ts",
+    "resolve": "tsx src/resolution/run.ts",
+    "liquidity": "tsx src/liquidity/run.ts",
+    "feed": "tsx src/feeds/pyth.ts",
+    "test": "tsx src/structuring/validate.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.120.0",
+    "dotenv": "^16.4.5",
+    "viem": "^2.21.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}
